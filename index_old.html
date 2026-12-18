@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="kiln">
+  <title>エンバーミングは「死体損壊罪」に当たるのか — 判例・研究班報告・自主基準の整理</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: unbleached linen and river clay */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      /* Ink */
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      /* Rules */
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      /* Accents */
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      /* Data series */
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      /* Fonts */
+      --font-headline: 'Shippori Mincho', serif;
+      --font-body: 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans JP', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-moss-left: 2px solid var(--secondary);
+      --rule-cinnabar-left: 2px solid var(--tertiary);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.14em;
+
+      /* Shared semantic & focus tokens */
+      --positive: #4a5d46;
+      --warning: #8a6f48;
+      --focus: #1c1b18;
+
+      /* Type scale: Narrative */
+      --display-size: clamp(2.125rem, 1.35rem + 3vw, 3.375rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    p {
+      margin: 0;
+      max-width: 65ch;
+    }
+    .prose-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+    }
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin-top: var(--space-sm);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.28;
+      letter-spacing: -0.01em;
+    }
+    .label-ascii {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+    }
+    .label-ja {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--secondary);
+    }
+    .lede {
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.1875rem);
+      line-height: 1.75;
+      color: var(--on-surface);
+      max-width: 62ch;
+      margin-top: var(--space-md);
+    }
+
+    /* Title block with vertical cinnabar stamp */
+    .title-block {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: start;
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--rule-linen);
+    }
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.14em;
+      padding: var(--space-sm) var(--space-xs);
+      writing-mode: vertical-rl;
+      user-select: none;
+      background: var(--background);
+    }
+
+    /* Washi cards */
+    .washi-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .washi-card--moss {
+      border-left: var(--rule-moss-left);
+    }
+    .washi-card--cinnabar {
+      border-left: var(--rule-cinnabar-left);
+    }
+    .washi-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.75rem);
+      line-height: 1.3;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .washi-card .note {
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+      line-height: 1.6;
+    }
+
+    /* Section divider and rhythm */
+    .section-band {
+      padding-top: var(--space-xl);
+      border-top: var(--rule-linen);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Grids */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .asymmetric-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .asymmetric-grid--wide-right {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr);
+    }
+
+    /* Interactive Two-Stage Legal Framework */
+    .stage-selector {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .stage-btn {
+      appearance: none;
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      min-height: 44px;
+      cursor: pointer;
+      color: var(--on-surface);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .stage-btn:hover {
+      background: var(--surface-container);
+    }
+    .stage-btn.is-active {
+      background: var(--surface-container);
+      border-left: 4px solid var(--tertiary);
+      box-shadow: inset 0 0 0 1px var(--outline);
+    }
+    .stage-btn-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      line-height: 1.35;
+    }
+    .stage-btn-meta {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    .svg-diagram-wrap {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .svg-diagram-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Controls & Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .kiln-btn {
+      appearance: none;
+      border-radius: var(--rounded);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: var(--rule-sumi);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .kiln-btn:hover {
+      background: var(--surface-container);
+    }
+    .kiln-btn.is-selected {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .kiln-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Boundary Simulator */
+    .checklist-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .check-item {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .check-item:hover {
+      background: var(--surface-container);
+    }
+    .check-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin: var(--space-xs) 0 0 0;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+    .check-item-title {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      display: block;
+    }
+    .check-item-desc {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      display: block;
+      margin-top: var(--space-xs);
+      line-height: 1.55;
+    }
+
+    .status-panel {
+      background: var(--surface-container-low);
+      border-left: var(--rule-moss-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .status-panel.state-caution {
+      border-left-color: var(--warning);
+    }
+    .status-panel.state-risk {
+      border-left-color: var(--tertiary);
+    }
+    .status-badge {
+      display: inline-block;
+      align-self: flex-start;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      border: 1px solid var(--secondary);
+      color: var(--secondary);
+      background: var(--background);
+    }
+    .status-panel.state-caution .status-badge {
+      border-color: var(--warning);
+      color: var(--warning);
+    }
+    .status-panel.state-risk .status-badge {
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+    }
+    .status-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.375rem;
+      line-height: 1.35;
+    }
+    .risk-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+
+    /* Timeline Explorer */
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      border-top: var(--rule-linen);
+    }
+    .timeline-item {
+      appearance: none;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      border-bottom: var(--rule-linen);
+      padding: var(--space-md) var(--space-sm);
+      min-height: 44px;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 6.5rem minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: baseline;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .timeline-item:hover {
+      background: var(--surface-container-low);
+    }
+    .timeline-item.is-active {
+      background: var(--surface-container-low);
+      box-shadow: inset 3px 0 0 var(--tertiary);
+    }
+    .timeline-year {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    .timeline-item.is-active .timeline-year {
+      color: var(--tertiary);
+    }
+    .timeline-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1rem;
+      line-height: 1.45;
+    }
+
+    .detail-box {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .tag-chip {
+      display: inline-block;
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      align-self: flex-start;
+    }
+    .quote-block {
+      margin: 0;
+      padding: var(--space-sm) var(--space-md);
+      border-left: 2px solid var(--outline-variant);
+      background: var(--background);
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.65;
+    }
+
+    .quote-block { white-space: pre-line; }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+    }
+    table.kiln-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+      text-align: left;
+    }
+    .kiln-table thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+      white-space: nowrap;
+    }
+    .kiln-table tbody td {
+      padding: var(--space-md);
+      border-bottom: var(--rule-linen);
+      vertical-align: top;
+      line-height: 1.6;
+    }
+    .kiln-table tbody tr:hover {
+      background: var(--surface-container-low);
+    }
+    .stance-pill {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+      white-space: nowrap;
+    }
+    .stance-pill--moss {
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+    .stance-pill--cinnabar {
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+    }
+
+    /* Spotlight Box */
+    .precedent-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Collapsible secondary details */
+    details.kiln-details {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    details.kiln-details summary {
+      cursor: pointer;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      color: var(--on-surface);
+    }
+    details.kiln-details[open] summary {
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule-linen);
+    }
+
+    /* Bibliography */
+    .bib-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.65;
+    }
+
+    /* Reveal animation */
+    .reveal-block {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-block.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 820px) {
+      .asymmetric-grid,
+      .asymmetric-grid--wide-right {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .title-block {
+        grid-template-columns: 1fr;
+      }
+      .seal-stamp {
+        writing-mode: horizontal-tb;
+        justify-self: start;
+      }
+      .timeline-item {
+        grid-template-columns: 1fr;
+        gap: var(--space-xs);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-block {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- Title Block -->
+    <header class="title-block">
+      <div>
+        <div class="label-ascii">ART. 190 PENAL CODE · EMBALMING LEGAL REVIEW</div>
+        <h1 class="display" style="margin-top: var(--space-sm);">エンバーミングは「死体損壊罪」に当たるのか</h1>
+        <p class="subhead-moss">法規定のない遺体衛生保全をめぐる厚生省研究班報告・民事判例・自主基準の整理</p>
+        <p class="lede">
+          遺体の消毒殺菌・防腐・修復を行うエンバーミング（遺体衛生保全）には、血管の剖出や体腔の小切開が伴います。日本にはこの処置を直接規律する法律が存在しないため、刑法190条の「死体損壊等罪」に該当しないかが議論されてきました。結論から述べれば、<strong>確認できた範囲では、刑事事件として正面から判断した裁判例や、公的機関の統一見解は見当たりません</strong>。文献では、中島修三氏（弁護士）が、構成要件該当性は否定できないとしたうえで、自主基準等の行為準則に則って行われる限り正当業務行為と見倣されるべきだと述べています（同氏の私見）。1992年の厚生省研究班報告も、4条件のもとで「違法性を構成するケースはないものと思われる」と述べるにとどまります。反対に、自主基準とは無縁な杜撰な処置は、<strong>違法と非難される余地がある</strong>とも指摘されています。
+        </p>
+      </div>
+      <div class="seal-stamp" aria-hidden="true">刑法一九〇条考察</div>
+    </header>
+
+    <!-- Key Figures / Summary Cards -->
+    <section aria-label="論点の全体像">
+      <div class="summary-grid">
+        <article class="washi-card">
+          <span class="label-ja">刑事判例・公的見解</span>
+          <div class="value">確定した判断なし</div>
+          <p class="note">死体損壊罪の成否を正面から断定した刑事裁判例や、国の公的機関による統一見解は、確認できた範囲では見当たりません。</p>
+        </article>
+        <article class="washi-card washi-card--moss">
+          <span class="label-ja">直接規制する法律</span>
+          <div class="value">日本には存在しない</div>
+          <p class="note">業法や国家資格はなく、一般社団法人日本遺体衛生保全協会（IFSA）の「自主基準」が事実上の規範となっています。</p>
+        </article>
+        <article class="washi-card washi-card--moss">
+          <span class="label-ja">適法性の根拠</span>
+          <div class="value">正当業務行為・相当性</div>
+          <p class="note">中島氏は、資格ある技術者が適正な施設で自主基準等の行為準則に則って行う限り、正当業務行為と見倣されるべきだと述べています（私見）。研究班報告は、4条件のもとで違法性を構成するケースはないものと「思われる」としています。</p>
+        </article>
+        <article class="washi-card washi-card--cinnabar">
+          <span class="label-ja">基準を逸脱した場合</span>
+          <div class="value">違法と非難される余地</div>
+          <p class="note">自主基準とは無縁な杜撰な処置は、正当業務行為とは見做されず、死体損壊罪を構成する違法な行為と非難される余地があると、中島氏は指摘しています。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 1: Two-Stage Legal Framework -->
+    <section class="section-band reveal-block" id="sec-framework">
+      <div class="section-head">
+        <span class="label-ascii">01 · LEGAL STRUCTURE</span>
+        <h2 class="section-title">二段階の法的構造：「形式的な該当性」と「違法性の阻却」</h2>
+        <p class="lede" style="margin-top: var(--space-xs);">
+          エンバーミングと刑法190条の関係は、「物理的に傷つけること（構成要件該当性）」と「それが法的に許されない違法な行為か（違法性阻却事由）」を分けて整理する必要があります。
+        </p>
+      </div>
+
+      <div class="asymmetric-grid">
+        <div class="stage-selector" role="tablist" aria-label="法的判断の二段階ステップ">
+          <button type="button" class="stage-btn is-active" id="stage-btn-1" role="tab" aria-selected="true" onclick="selectLegalStage(1)">
+            <span class="label-ja">第1段階：構成要件該当性の検討</span>
+            <span class="stage-btn-title">小切開・薬液注入は「損壊」に当たるか</span>
+            <span class="stage-btn-meta">「実質的保全説」と「形式的該当説」の対比</span>
+          </button>
+          <button type="button" class="stage-btn" id="stage-btn-2" role="tab" aria-selected="false" onclick="selectLegalStage(2)">
+            <span class="label-ja">第2段階：違法性阻却・可罰的違法性の検討</span>
+            <span class="stage-btn-title">なぜ処置が適法と扱われるのか</span>
+            <span class="stage-btn-meta">正当業務行為（刑法35条）と保護法益「宗教的感情」</span>
+          </button>
+          <button type="button" class="stage-btn" id="stage-btn-3" role="tab" aria-selected="false" onclick="selectLegalStage(3)">
+            <span class="label-ja">第3段階：死体解剖保存法との比較</span>
+            <span class="stage-btn-title">「解剖」には法律があるが、保全にはない</span>
+            <span class="stage-btn-meta">法令行為による阻却と自主基準による担保の差異</span>
+          </button>
+
+          <div class="washi-card" id="stage-detail-card" style="margin-top: var(--space-sm);">
+            <span class="label-ja" id="stage-detail-label">第1段階の解説</span>
+            <h3 id="stage-detail-title" style="font-size: 1.1875rem; font-weight: 600;">形式的には構成要件該当性を否定できない</h3>
+            <div class="prose-stack" id="stage-detail-body" style="font-size: 0.9375rem; margin-top: var(--space-xs);">
+              <p>刑法190条の「損壊」とは、死体を物理的に損傷・破壊することを指します。エンバーミングは遺体を保つ「保全」であって損傷・破壊ではないという解釈もあり得ますが、実際には血管の剖出や腹壁等の小切開を行い、血液の排出と防腐液の注入を施します。</p>
+              <p>中島修三氏（弁護士）は、<strong>「構成要件該当性はこれを否定できない」</strong>とし、違法性阻却の根拠を明らかにする必要があるとしています（『遺体衛生保全と刑法』332頁）。1993年の論考でも、「今の刑法の解釈では、形式的には死体損壊に該当すると解されている」と述べていました（『葬儀』3(5)、27頁）。井上治代氏も、死体にメスを入れる行為は「死体損壊等罪」（刑法190条）の構成要件に該当するとしています（『葬儀・墓地のトラブル相談Q&amp;A』40頁）。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="svg-diagram-wrap">
+          <div class="label-ja">図解：刑法190条をめぐる判断プロセス</div>
+          <svg viewBox="0 0 520 420" role="img" aria-label="エンバーミングの適法性を判断する2段階のフロー図">
+            <!-- Step 1 Box -->
+            <rect id="svg-box-1" x="20" y="16" width="480" height="96" rx="2" fill="var(--background)" stroke="var(--tertiary)" stroke-width="2"></rect>
+            <text x="36" y="42" font-family="var(--font-label)" font-size="12" fill="var(--tertiary)">STEP 01 · 構成要件該当性（刑法190条）</text>
+            <text x="36" y="68" font-family="var(--font-headline)" font-size="17" font-weight="600" fill="var(--on-surface)">血管・体腔の小切開を伴う施術</text>
+            <text x="36" y="92" font-family="var(--font-body)" font-size="13" fill="var(--on-surface-variant)">形式的には「死体損壊」に該当し得るとする見解がある</text>
+
+            <!-- Arrow down -->
+            <line x1="260" y1="112" x2="260" y2="146" stroke="var(--outline)" stroke-width="1.5"></line>
+            <polygon points="255,142 265,142 260,150" fill="var(--outline)"></polygon>
+
+            <!-- Step 2 Box -->
+            <rect id="svg-box-2" x="20" y="152" width="480" height="106" rx="2" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5"></rect>
+            <text x="36" y="178" font-family="var(--font-label)" font-size="12" fill="var(--secondary)">STEP 02 · 違法性阻却・社会的相当性の審査</text>
+            <text x="36" y="204" font-family="var(--font-headline)" font-size="17" font-weight="600" fill="var(--on-surface)">研究班4条件・IFSA自主基準に適合するか</text>
+            <text x="36" y="228" font-family="var(--font-body)" font-size="13" fill="var(--on-surface-variant)">死因確定・刑事手続完了・遺族の承諾・認定技術者の適正処置</text>
+            <text x="36" y="246" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">保護法益：死者に対する社会的風俗としての「宗教的感情」</text>
+
+            <!-- Branching arrows -->
+            <line x1="145" y1="258" x2="145" y2="294" stroke="var(--secondary)" stroke-width="1.5"></line>
+            <polygon points="140,290 150,290 145,298" fill="var(--secondary)"></polygon>
+
+            <line x1="375" y1="258" x2="375" y2="294" stroke="var(--tertiary)" stroke-width="1.5"></line>
+            <polygon points="370,290 380,290 375,298" fill="var(--tertiary)"></polygon>
+
+            <!-- Outcome Left: Lawful -->
+            <rect x="20" y="300" width="230" height="102" rx="2" fill="var(--background)" stroke="var(--secondary)" stroke-width="2"></rect>
+            <text x="34" y="324" font-family="var(--font-label)" font-size="12" fill="var(--secondary)">条件をすべて満たす場合</text>
+            <text x="34" y="350" font-family="var(--font-headline)" font-size="16" font-weight="600" fill="var(--on-surface)">正当業務行為等として</text>
+            <text x="34" y="372" font-family="var(--font-headline)" font-size="16" font-weight="600" fill="var(--secondary)">違法性が阻却されると整理</text>
+            <text x="34" y="392" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">宗教的感情を害さない処置と評価</text>
+
+            <!-- Outcome Right: Risk -->
+            <rect x="270" y="300" width="230" height="102" rx="2" fill="var(--background)" stroke="var(--tertiary)" stroke-width="2"></rect>
+            <text x="284" y="324" font-family="var(--font-label)" font-size="12" fill="var(--tertiary)">基準を逸脱・杜撰な場合</text>
+            <text x="284" y="350" font-family="var(--font-headline)" font-size="16" font-weight="600" fill="var(--on-surface)">正当業務行為とみなされず</text>
+            <text x="284" y="372" font-family="var(--font-headline)" font-size="16" font-weight="600" fill="var(--tertiary)">違法と非難される余地がある</text>
+            <text x="284" y="392" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">遺族の反対や無断・不適切処置等</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Interactive Boundary Simulator -->
+    <section class="section-band reveal-block" id="sec-simulator">
+      <div class="section-head">
+        <span class="label-ascii">02 · BOUNDARY EXPLORER</span>
+        <h2 class="section-title">違法性阻却の前提とされる条件と、欠けた場合の整理</h2>
+        <p class="lede" style="margin-top: var(--space-xs);">
+          平成3年度厚生省研究班報告書が示した4条件と、IFSA（日本遺体衛生保全協会）の自主基準に基づく実務要件を確認できます。1〜4が研究班の4条件に対応し、5・6は自主基準等に基づく項目です。研究班報告は、国の公的見解ではなく研究班の見解で、「違法性を構成するケースはないものと思われる」という推測の表現にとどまります。条件のチェックを外すと、整理の表示が切り替わります。
+        </p>
+      </div>
+
+      <div class="btn-row" role="group" aria-label="シミュレーションのプリセット">
+        <button type="button" class="kiln-btn is-selected" id="preset-valid" onclick="applyPreset('valid')">全要件を満たす場合</button>
+        <button type="button" class="kiln-btn" id="preset-noconsent" onclick="applyPreset('noconsent')">遺族同意・手続確認の欠如</button>
+        <button type="button" class="kiln-btn" id="preset-sloppy" onclick="applyPreset('sloppy')">自主基準を無視した杜撰な処置</button>
+      </div>
+
+      <div class="asymmetric-grid">
+        <div class="checklist-group" aria-label="検討される6つの要件">
+          <label class="check-item" for="chk-cause">
+            <input type="checkbox" id="chk-cause" checked onchange="evaluateBoundary()">
+            <span>
+              <span class="check-item-title">1. 死因の確定（死亡診断書・死体検案書等の確認）</span>
+              <span class="check-item-desc">医師が作成した死亡診断書、死体検案書、または鑑定書が交付され、死因が確定していること（研究班条件②・自主基準）。</span>
+            </span>
+          </label>
+          <label class="check-item" for="chk-criminal">
+            <input type="checkbox" id="chk-criminal" checked onchange="evaluateBoundary()">
+            <span>
+              <span class="check-item-title">2. 刑事訴訟法上の手続の完了</span>
+              <span class="check-item-desc">異状死体の届出（医師法）や検視・検証など、犯罪捜査・刑事手続上の措置が完了していること（研究班条件①）。</span>
+            </span>
+          </label>
+          <label class="check-item" for="chk-consent">
+            <input type="checkbox" id="chk-consent" checked onchange="evaluateBoundary()">
+            <span>
+              <span class="check-item-title">3. 遺族への事前説明と自署による同意（反対がないこと）</span>
+              <span class="check-item-desc">研究班条件③は「遺族の承諾」です。自主基準は、配偶者・二親等以内の親族の自署による依頼を求め（第1章1②）、二親等以内の親族から事前に明示の反対があれば処置しないとします。旧基準は、自署に先立つ文書の提示による説明も定めていました（公益社事件判決が引用する6条(1)）。</span>
+            </span>
+          </label>
+          <label class="check-item" for="chk-tech">
+            <input type="checkbox" id="chk-tech" checked onchange="evaluateBoundary()">
+            <span>
+              <span class="check-item-title">4. 認定技術者・適正施設における死者への礼節ある処置</span>
+              <span class="check-item-desc">必要な訓練課程を修了・認定された資格技術者が、適正な施設内で技術的・倫理的に適切な施術を行うこと（研究班条件④・自主基準）。</span>
+            </span>
+          </label>
+          <label class="check-item" for="chk-report">
+            <input type="checkbox" id="chk-report" checked onchange="evaluateBoundary()">
+            <span>
+              <span class="check-item-title">5. 犯罪のおそれ発見時の警察届出義務の遵守</span>
+              <span class="check-item-desc">施術中に犯罪のおそれがあると認められる事態を発見した場合、直ちに警察へ届け出ること（公益社事件判決が引用する旧基準4条。2010年改正版との対応は未照合）。</span>
+            </span>
+          </label>
+          <label class="check-item" for="chk-burial">
+            <input type="checkbox" id="chk-burial" checked onchange="evaluateBoundary()">
+            <span>
+              <span class="check-item-title">6. 処置後50日以内の火葬（または埋葬）</span>
+              <span class="check-item-desc">自主基準は、死亡と判定された日から50日を超えて保全できず、定められた期間内の火葬（埋葬）を条件とします（2010年改正版 前文(5)）。『四訂 葬儀概論』は、この50日は死体遺棄罪を回避するためと説明しています（120頁）。</span>
+            </span>
+          </label>
+        </div>
+
+        <aside class="status-panel" id="boundary-status" aria-live="polite">
+          <span class="status-badge" id="status-badge">要件充足：6 / 6</span>
+          <h3 class="status-heading" id="status-heading">全要件を満たす場合：違法性が阻却されると整理される範囲</h3>
+          <p id="status-summary" style="font-size: 0.9375rem; line-height: 1.7;">
+            研究班の4条件と自主基準の主な要件をすべて満たしている場合です。血管等の小切開を伴うため刑法190条の構成要件に形式的に該当し得るものの、中島氏は、自主基準等に則って行われる限り正当業務行為と見倣されるべきだと整理しています（私見）。
+          </p>
+          <ul class="risk-list" id="status-list">
+            <li>公益社事件判決（民事）は、チラシの一文言について真実性の証明を否定する理由の中で、「自主基準に従って運用されている限り、エンバーミングは正当業務行為と解され、死体損壊罪に該当するとまではいえない」と述べていますが、死体損壊罪の成否を判断したものではありません。</li>
+            <li>自主基準は、国家的背景のある強制力のある法規ではなく（中島氏）、IFSAが定めた業界の行為準則です。</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Section 3: Chronological Timeline & Key Precedent -->
+    <section class="section-band reveal-block" id="sec-timeline">
+      <div class="section-head">
+        <span class="label-ascii">03 · CHRONOLOGY &amp; PRECEDENT</span>
+        <h2 class="section-title">日本におけるエンバーミングと法的議論の歩み（1974年〜2021年）</h2>
+        <p class="lede" style="margin-top: var(--space-xs);">
+          日本への技術導入から、厚生省研究班の検討、自主基準の制定、そして確認できた範囲で死体損壊罪に触れている公益社事件の判決に至るまでの変遷をたどります。
+        </p>
+      </div>
+
+      <div class="btn-row" role="group" aria-label="年表の絞り込み">
+        <button type="button" class="kiln-btn is-selected" id="tl-filter-all" onclick="filterTimeline('all')">すべて（10項目）</button>
+        <button type="button" class="kiln-btn" id="tl-filter-policy" onclick="filterTimeline('policy')">行政・自主基準</button>
+        <button type="button" class="kiln-btn" id="tl-filter-case" onclick="filterTimeline('case')">司法・検察</button>
+        <button type="button" class="kiln-btn" id="tl-filter-theory" onclick="filterTimeline('theory')">学説・実務書</button>
+      </div>
+
+      <div class="asymmetric-grid asymmetric-grid--wide-right">
+        <div class="timeline-list" id="timeline-list" role="listbox" aria-label="年表一覧">
+          <!-- Populated by JS -->
+        </div>
+
+        <article class="detail-box" id="timeline-detail" aria-live="polite">
+          <span class="tag-chip" id="tl-detail-tag">行政・研究班</span>
+          <div>
+            <div class="label-ascii" id="tl-detail-year">1992 (平成4年)</div>
+            <h3 id="tl-detail-title" style="font-size: 1.375rem; font-weight: 600; margin-top: var(--space-xs);">厚生省研究班「わが国におけるエンバーミングのあり方に関する研究」</h3>
+          </div>
+          <p id="tl-detail-desc" style="font-size: 0.9375rem; line-height: 1.75;"></p>
+          <blockquote class="quote-block" id="tl-detail-quote"></blockquote>
+          <p id="tl-detail-source" class="label-ja" style="color: var(--on-surface-variant);"></p>
+        </article>
+      </div>
+
+      <!-- Spotlight: Koekisha Case -->
+      <div class="washi-card washi-card--cinnabar" style="margin-top: var(--space-md);">
+        <span class="label-ja">確認できた範囲で関連する判決：平成17年「公益社事件」判決の射程と限界</span>
+        <h3 style="font-size: 1.25rem; font-weight: 600; margin-top: var(--space-xs);">「死体損壊罪に該当するとまではいえない」と述べた文脈と注意点</h3>
+        <div class="precedent-grid" style="margin-top: var(--space-md);">
+          <div>
+            <div class="label-ja" style="color: var(--on-surface); font-weight: 600;">事案の概要</div>
+            <p style="font-size: 0.9375rem; margin-top: var(--space-xs); line-height: 1.65;">
+              平成15年1月から10月頃にかけて、Yが公益社（旧Ｘ1）のエンバーミングを「無許可」「消費者への詐欺的行為」などと批判するチラシを、郵送で153箇所、手渡しで11箇所に配布しました。公益社側が名誉毀損として慰謝料と配布禁止を求めた民事訴訟です（大阪地判 平成17年4月15日、大阪高判 平成17年11月23日。慰謝料は100万円が認められました。最高裁の上告棄却による確定は、中島氏の記述によります）。
+            </p>
+          </div>
+          <div>
+            <div class="label-ja" style="color: var(--secondary); font-weight: 600;">判決の該当部分（死体損壊罪への言及）</div>
+            <p style="font-size: 0.9375rem; margin-top: var(--space-xs); line-height: 1.65;">
+              チラシの「日本の法律では死後24時間は…基本的に傷つけてはならない」との文言について、裁判所は、自主基準に従って運用されている限り正当業務行為と解され、死体損壊罪に該当するとまではいえない（少なくとも、該当することを基礎づけるに足りる証拠の提出があるとはいいがたい）ことにかんがみれば、この点についても真実性の証明があるとはいえない、と述べました。出典は、中島氏による判決の引用です（『遺体衛生保全と判例』345頁）。
+            </p>
+          </div>
+          <div>
+            <div class="label-ja" style="color: var(--tertiary); font-weight: 600;">判断の限界（刑事事件ではない）</div>
+            <p style="font-size: 0.9375rem; margin-top: var(--space-xs); line-height: 1.65;">
+              この裁判は名誉毀損の民事訴訟で、死体損壊罪の成否は争点ではありません。また「自主基準に従って運用されている限り」という条件付きで、断定的な判断でもありません。中島氏はこの部分を「正当業務行為性を肯定した点」と評価する一方、「逆に自主基準とは無縁な杜撰でいい加減なエンバーミングは正当業務行為とは見做されず、死体損壊罪を構成する違法かつ反倫理的な行為と非難される余地も存在するのである」と述べています（同348頁）。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Literature & Expert Views Comparison -->
+    <section class="section-band reveal-block" id="sec-literature">
+      <div class="section-head">
+        <span class="label-ascii">04 · COMPARISON OF VIEWS</span>
+        <h2 class="section-title">文献・識者・司法判断の比較一覧</h2>
+        <p class="lede" style="margin-top: var(--space-xs);">
+          1992年の研究班報告書から2021年の法律実務書まで、主要な文献が「構成要件該当性」と「適法性の条件」をどのように整理しているかを比較します。
+        </p>
+      </div>
+
+      <div class="btn-row" role="group" aria-label="文献の絞り込み">
+        <button type="button" class="kiln-btn is-selected" id="lit-filter-all" onclick="filterLiterature('all')">すべて表示</button>
+        <button type="button" class="kiln-btn" id="lit-filter-elements" onclick="filterLiterature('elements')">構成要件該当に言及</button>
+        <button type="button" class="kiln-btn" id="lit-filter-lawful" onclick="filterLiterature('lawful')">条件付きで適法と評価</button>
+        <button type="button" class="kiln-btn" id="lit-filter-risk" onclick="filterLiterature('risk')">違法となる余地に言及</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="kiln-table">
+          <thead>
+            <tr>
+              <th>発表年</th>
+              <th>文献・判決・主体</th>
+              <th>構成要件（刑法190条）への見方</th>
+              <th>適法性・条件の整理</th>
+            </tr>
+          </thead>
+          <tbody id="literature-tbody">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 5: Common Misconceptions & Related Laws -->
+    <section class="section-band reveal-block" id="sec-misconceptions">
+      <div class="section-head">
+        <span class="label-ascii">05 · RELATED STATUTES</span>
+        <h2 class="section-title">混同されやすい関連法規と実務上の誤解</h2>
+        <p class="lede" style="margin-top: var(--space-xs);">
+          エンバーミングの違法性が問われる場面では、墓地埋葬法や死体解剖保存法など、他の法律が引用されることがあります。公益社事件の判決と文献に基づいて、論点を切り分けます。
+        </p>
+      </div>
+
+      <div class="summary-grid">
+        <article class="washi-card">
+          <span class="label-ja">誤解①：死後24時間以内の施術は違法？</span>
+          <h3 style="font-size: 1.125rem; font-weight: 600; margin-top: var(--space-xs);">墓地埋葬法3条は「埋葬・火葬」の制限</h3>
+          <p class="note" style="margin-top: var(--space-xs);">
+            公益社事件のチラシには「日本の法律では死後24時間は…基本的に傷つけてはならない」との文言があり、判決はこれを検討しました。判決によれば、墓地、埋葬等に関する法律3条が禁じているのは「死亡から24時間以内の埋葬火葬」であり、エンバーミングを直接規律するものではありません。判決は、自主基準上、医師が作成する死亡診断書・死体検案書・鑑定書がなければ施術できないと規定されている点にも触れています。
+          </p>
+        </article>
+
+        <article class="washi-card">
+          <span class="label-ja">誤解②：無許可営業に当たるのか？</span>
+          <h3 style="font-size: 1.125rem; font-weight: 600; margin-top: var(--space-xs);">行政庁の「許可制度」自体が存在しない</h3>
+          <p class="note" style="margin-top: var(--space-xs);">
+            判決は、日本ではエンバーミングを直接規制する法令は存しないから、行政庁の許可の制度がなく、法令上の無許可ということは観念できない、と述べています。また、IFSAに加盟し自主基準に従って施術しているから、この関係でも無許可を観念できないとしました。IFSAは技術者を認定し、自主基準を定めています（『四訂 葬儀概論』119頁）。
+          </p>
+        </article>
+
+        <article class="washi-card">
+          <span class="label-ja">誤解③：死体解剖保存法で守られるのか？</span>
+          <h3 style="font-size: 1.125rem; font-weight: 600; margin-top: var(--space-xs);">同法に「解剖」の定義規定はない</h3>
+          <p class="note" style="margin-top: var(--space-xs);">
+            死体解剖保存法に基づく死体解剖は、法令による行為として死体損壊罪の違法性を阻却すると解されます。井上治代氏は、同法に「解剖」の定義規定がなく、エンバーミングが解剖に当たるかは明らかではないと指摘しています（41頁）。中島氏は、「遺体衛生保全法」のような法令がないため法令による行為とはいえないとし、正当業務行為・社会的相当行為を根拠に挙げています（『遺体衛生保全と刑法』）。
+          </p>
+        </article>
+      </div>
+
+      <details class="kiln-details">
+        <summary>補足：自主基準が「二親等以内の自署」と「50日以内の火葬」を求める理由</summary>
+        <div class="prose-stack" style="font-size: 0.9375rem;">
+          <p>
+            葬祭ディレクター技能審査協会の教科書『四訂 葬儀概論』は、IFSAが「二親等以内の家族の自署による依頼」と「処置後50日以内の火葬（埋葬）」を義務づけているとし、前者は死体損壊罪を、後者は死体遺棄罪を回避するためと説明しています（120頁）。
+          </p>
+          <p>
+            ただし、これは手続の目的の説明であり、エンバーミングが死体損壊罪に該当するか否かの評価ではありません。50日の趣旨について、中島氏は、遺体の「永久保存」をある意味で可能とする技術であることから、遺体・遺骨に対する我が国の葬儀・埋葬習慣との突出した対立を回避する意図に出たものと推測しています（『遺体衛生保全と刑法』336–337頁）。自主基準では、死亡と判定された日から50日を超えて保全できず、定められた期間内に火葬（埋葬）をなすことが条件とされています（2010年改正版 前文(5)）。
+          </p>
+        </div>
+      </details>
+    </section>
+
+    <!-- Notes -->
+    <section class="section-band reveal-block" id="sec-notes">
+      <div class="section-head">
+        <span class="label-ascii">NOTES</span>
+        <h2 class="section-title">このページの読み方と確認の範囲</h2>
+      </div>
+      <ul class="risk-list" style="color: var(--on-surface-variant);">
+        <li>本ページは、公開された文献・判決引用の整理であり、法的助言ではありません。チェックリストと判定表示は、文献上の整理を使った説明用の道具で、個別の事案についての法的判断を示すものではありません。</li>
+        <li>引用符（「」）内の文言は、『遺体衛生保全概論』329–348頁、『葬儀』3巻5号27頁、『月報司法書士』520号51頁、『葬儀・墓地のトラブル相談Q&amp;A』第2版40–41頁、『四訂 葬儀概論』120頁、厚生省研究班報告書4頁、IFSA「改正・遺体衛生保全自主基準」前文の原文に照らして記載しています。</li>
+        <li>公益社事件の判決文は、判決原本ではなく、中島修三氏による引用・紹介（『遺体衛生保全概論』）に基づきます。最高裁の上告棄却による確定も、同氏の記述によります。</li>
+        <li>「正当業務行為として違法性が阻却される」という整理は、中島氏の私見（同書333頁）と、研究班報告の「思われる」という推測の表現に基づくもので、裁判所が刑事事件として判断した結論ではありません。</li>
+        <li>1994年の千葉県での告発は、井上治代氏の著書の記載に基づくもので、公的な記録や他の公刊資料では確認できていません。告発の内容や不受理の理由は不明で、判断していません。</li>
+        <li>事前説明（旧基準6条(1)）や警察への届出（旧基準4条）は、公益社事件判決が引用する旧基準の条文です。2010年改正版との対応は、本ページでは照合していません。</li>
+        <li>NotebookLMで生成した草稿を、原資料と照合して修正しました（最終修正：2026年12月18日）。</li>
+      </ul>
+      <h3 style="font-size: 1.0625rem; font-weight: 600; margin-top: var(--space-md);">更新履歴</h3>
+      <ul class="risk-list" style="color: var(--on-surface-variant);">
+        <li>2026年12月18日　公開</li>
+        <li>2026年12月18日　年表および注記の千葉地検に関する記述を、「公的な記録や他の公刊資料では確認できていない」旨に変更しました。</li>
+      </ul>
+    </section>
+
+    <!-- Bibliography / Sources -->
+    <section class="section-band reveal-block" id="sec-sources">
+      <div class="section-head">
+        <span class="label-ascii">06 · REFERENCES</span>
+        <h2 class="section-title">参考文献・出典資料</h2>
+      </div>
+      <ol class="bib-list">
+        <li>佐藤喜宣（主任研究者）「わが国におけるエンバーミングのあり方に関する研究」『平成3年度厚生行政科学研究事業報告書 1』、1992年3月、4頁</li>
+        <li>中島修三「エンバーミングと死体損壊罪」『葬儀』3巻5号、1993年、27頁</li>
+        <li>公益社葬祭研究所 編著『新しい葬送の技術エンバーミング：遺体衛生保全』現代書林、2005年5月、155–156頁、161頁</li>
+        <li>大阪地方裁判所 平成17年4月15日判決・大阪高等裁判所 平成17年11月23日判決（いわゆる公益社事件。中島修三「遺体衛生保全と判例」『遺体衛生保全概論』338–348頁による引用・紹介）</li>
+        <li>一般社団法人日本遺体衛生保全協会（IFSA）「改正・遺体衛生保全自主基準」（2010年4月1日改正／『遺体衛生保全概論』393–397頁所収）</li>
+        <li>中島修三「遺体衛生保全と刑法」（329–337頁）、「遺体衛生保全と判例」（338–348頁）佐藤喜宣 監修代表『遺体衛生保全概論：embalming』日本遺体衛生保全協会、2012年7月</li>
+        <li>石川美明「葬儀と法律」『月報司法書士』520号、日本司法書士会連合会、2015年6月、46–57頁</li>
+        <li>碑文谷創『葬儀概論』四訂版、葬祭ディレクター技能審査協会、2017年（第4刷2020年）、119–120頁</li>
+        <li>井上治代「Q11 エンバーミングとその合法性」長谷川正浩・石川美明・村千鶴子編『葬儀・墓地のトラブル相談Q&amp;A：基礎知識から具体的解決策まで』第2版、民事法研究会、2021年8月、39–42頁</li>
+      </ol>
+    </section>
+
+  </main>
+
+  <script>
+    const legalStages = {
+      1: {
+        label: `第1段階の解説`,
+        title: `形式的には構成要件該当性を否定できない`,
+        paragraphs: [
+          `刑法190条の「損壊」とは、死体を物理的に損傷・破壊することを指します。エンバーミングは遺体を保つ「保全」であって損傷・破壊ではないという解釈もあり得ますが、実際には血管の剖出や腹壁等の小切開を行い、血液の排出と防腐液の注入を施します。`,
+          `中島修三氏（弁護士）は、<strong>「構成要件該当性はこれを否定できない」</strong>とし、違法性阻却の根拠を明らかにする必要があるとしています（『遺体衛生保全と刑法』332頁）。1993年の論考でも、「今の刑法の解釈では、形式的には死体損壊に該当すると解されている」と述べていました（『葬儀』3(5)、27頁）。井上治代氏も、死体にメスを入れる行為は「死体損壊等罪」（刑法190条）の構成要件に該当するとしています（『葬儀・墓地のトラブル相談Q&A』40頁）。`
+        ],
+        highlightBox: 1
+      },
+      2: {
+        label: `第2段階の解説`,
+        title: `正当業務行為・社会的相当行為として違法性を阻却する（中島氏の整理）`,
+        paragraphs: [
+          `形式的に構成要件に該当するとしても、直ちに犯罪になるわけではありません。中島氏は、刑法190条の保護法益は遺体そのものではなく、遺体に対する国民・公衆の宗教的感情であり、目に見えないものであるため、外形上の物理的破壊があっても違法とすべきかは慎重であるべきだとします。そして、「死体の軽微な物理的損傷が直ちに違法性を帯びるとするのは問題であり、少なくとも可罰的違法性の吟味が必要である」と述べています（『遺体衛生保全と刑法』335頁）。`,
+          `そのうえで中島氏は、遺体衛生保全法のような法令がないため法令による行為とはいえないとしつつ、<strong>「資格ある遺体衛生保全技術者の手によって、適正な施設において、自主基準等の行為準則に則って行われるかぎりは、正当業務行為と見倣されるべきであると考える」</strong>と述べています（同333頁、私見）。自主基準に従う限り、軽微な遺体損傷行為が死体損壊罪として「問疑される余地は、まず存在しないと考えられる」とも述べています（同336頁）。`
+        ],
+        highlightBox: 2
+      },
+      3: {
+        label: `第3段階の解説`,
+        title: `死体解剖保存法との違いと「自主基準」の役割`,
+        paragraphs: [
+          `死体解剖保存法に基づく死体解剖は、法令による行為として死体損壊罪の違法性を阻却すると解されます。一方、遺体衛生保全については、中島氏は、「遺体衛生保全法」のような法令が将来立法されるまでは法令による行為とはいえないとしています（『遺体衛生保全と刑法』）。なお井上治代氏は、同法に「解剖」の定義規定がなく、エンバーミングが解剖に当たるかは明らかではないと指摘しています（41頁）。`,
+          `そこで中島氏は、自主基準を「国家的背景のある強制力のある法規」ではないとしつつ、「社会の法」として社会的模範的意味を有し、社会的相当性を担保する機能があると位置づけています。公益社事件の判決は、IFSAの自主基準を、旧厚生省の指導を受けながら医学部教授らを中心に定立したものと認定しています。`
+        ],
+        highlightBox: 2
+      }
+    };
+
+    function selectLegalStage(stageNum) {
+      const data = legalStages[stageNum];
+      if (!data) return;
+
+      for (let i = 1; i <= 3; i++) {
+        const btn = document.getElementById(`stage-btn-${i}`);
+        if (btn) {
+          const active = i === stageNum;
+          btn.classList.toggle(`is-active`, active);
+          btn.setAttribute(`aria-selected`, active ? `true` : `false`);
+        }
+      }
+
+      const labelEl = document.getElementById(`stage-detail-label`);
+      const titleEl = document.getElementById(`stage-detail-title`);
+      const bodyEl = document.getElementById(`stage-detail-body`);
+      if (labelEl) labelEl.textContent = data.label;
+      if (titleEl) titleEl.textContent = data.title;
+      if (bodyEl) {
+        bodyEl.innerHTML = data.paragraphs.map(function (p) {
+          return `<p>${p}</p>`;
+        }).join(``);
+      }
+
+      const box1 = document.getElementById(`svg-box-1`);
+      const box2 = document.getElementById(`svg-box-2`);
+      if (box1 && box2) {
+        if (data.highlightBox === 1) {
+          box1.setAttribute(`stroke`, `var(--tertiary)`);
+          box1.setAttribute(`stroke-width`, `2`);
+          box2.setAttribute(`stroke`, `var(--outline)`);
+          box2.setAttribute(`stroke-width`, `1.5`);
+        } else {
+          box1.setAttribute(`stroke`, `var(--outline)`);
+          box1.setAttribute(`stroke-width`, `1.5`);
+          box2.setAttribute(`stroke`, `var(--secondary)`);
+          box2.setAttribute(`stroke-width`, `2`);
+        }
+      }
+    }
+
+    const presetConfigs = {
+      valid: { cause: true, criminal: true, consent: true, tech: true, report: true, burial: true },
+      noconsent: { cause: true, criminal: true, consent: false, tech: true, report: true, burial: true },
+      sloppy: { cause: false, criminal: false, consent: false, tech: false, report: false, burial: true }
+    };
+
+    function applyPreset(key) {
+      const cfg = presetConfigs[key];
+      if (!cfg) return;
+
+      const mapIds = {
+        cause: `chk-cause`,
+        criminal: `chk-criminal`,
+        consent: `chk-consent`,
+        tech: `chk-tech`,
+        report: `chk-report`,
+        burial: `chk-burial`
+      };
+
+      Object.keys(mapIds).forEach(function (k) {
+        const el = document.getElementById(mapIds[k]);
+        if (el) el.checked = cfg[k];
+      });
+
+      const presetBtns = {
+        valid: `preset-valid`,
+        noconsent: `preset-noconsent`,
+        sloppy: `preset-sloppy`
+      };
+      Object.keys(presetBtns).forEach(function (k) {
+        const btn = document.getElementById(presetBtns[k]);
+        if (btn) btn.classList.toggle(`is-selected`, k === key);
+      });
+
+      evaluateBoundary();
+    }
+
+    function evaluateBoundary() {
+      const checks = {
+        cause: document.getElementById(`chk-cause`),
+        criminal: document.getElementById(`chk-criminal`),
+        consent: document.getElementById(`chk-consent`),
+        tech: document.getElementById(`chk-tech`),
+        report: document.getElementById(`chk-report`),
+        burial: document.getElementById(`chk-burial`)
+      };
+
+      let count = 0;
+      const missing = [];
+      if (checks.cause && checks.cause.checked) count++; else missing.push(`死因が確定していない状態は、研究班の条件②と、自主基準の実施条件を満たしません。`);
+      if (checks.criminal && checks.criminal.checked) count++; else missing.push(`刑事訴訟法上の手続が完了していない状態は、研究班の条件①を満たしません。`);
+      if (checks.consent && checks.consent.checked) count++; else missing.push(`遺族の承諾（自主基準では、自署による依頼と、事前の明示の反対がないこと）を欠く状態は、研究班の条件③と自主基準の実施条件を満たしません。中島氏の整理では、自主基準等の行為準則に則ることが正当業務行為と見倣される前提であり、これを欠く場合に死体損壊罪が成立するかは、個別の判断になります。`);
+      if (checks.tech && checks.tech.checked) count++; else missing.push(`認定技術者・適正施設・適切な技術という条件（研究班の条件④・自主基準）を欠く処置は、中島氏によれば、正当業務行為とは見做されず、違法と非難される余地があります（『遺体衛生保全と判例』348頁）。`);
+      if (checks.report && checks.report.checked) count++; else missing.push(`犯罪のおそれを発見した際の警察への届出は、自主基準が資格技術者に求める義務です（判決が引用する旧基準）。これを欠くことは自主基準違反です。`);
+      if (checks.burial && checks.burial.checked) count++; else missing.push(`50日を超える保全は、自主基準が認めていない運用です。『四訂 葬儀概論』は、50日の規定は死体遺棄罪を回避するためと説明しています（120頁）。`);
+
+      const panel = document.getElementById(`boundary-status`);
+      const badge = document.getElementById(`status-badge`);
+      const heading = document.getElementById(`status-heading`);
+      const summary = document.getElementById(`status-summary`);
+      const list = document.getElementById(`status-list`);
+
+      if (!panel || !badge || !heading || !summary || !list) return;
+
+      panel.classList.remove(`state-caution`, `state-risk`);
+      badge.textContent = `要件充足：${count} / 6`;
+
+      if (count === 6) {
+        heading.textContent = `全要件を満たす場合：違法性が阻却されると整理される範囲`;
+        summary.textContent = `研究班の4条件と自主基準の主な要件をすべて満たしている場合です。血管等の小切開を伴うため刑法190条の構成要件に形式的に該当し得るものの、中島氏は、自主基準等に則って行われる限り正当業務行為と見倣されるべきだと整理しています（私見）。`;
+        list.innerHTML = [
+          `公益社事件判決（民事）は、チラシの一文言について真実性の証明を否定する理由の中で、「自主基準に従って運用されている限り、エンバーミングは正当業務行為と解され、死体損壊罪に該当するとまではいえない」と述べていますが、死体損壊罪の成否を判断したものではありません。`,
+          `自主基準は、国家的背景のある強制力のある法規ではなく（中島氏）、IFSAが定めた業界の行為準則です。`
+        ].map(function (t) { return `<li>${t}</li>`; }).join(``);
+      } else if (checks.consent && checks.consent.checked && checks.cause && checks.cause.checked && checks.tech && checks.tech.checked) {
+        panel.classList.add(`state-caution`);
+        heading.textContent = `一部の要件を欠いており、慎重な確認を要する状態`;
+        summary.textContent = `遺族の承諾や死因確定といった中核的な要件は満たされていますが、手続上・運用上の要件が欠けています。自主基準違反となり得ます。刑法190条に当たるかどうかについては、確定した判断がなく、個別の事情によります。`;
+        list.innerHTML = missing.map(function (t) { return `<li>${t}</li>`; }).join(``);
+      } else {
+        panel.classList.add(`state-risk`);
+        heading.textContent = `違法性阻却の前提を欠く状態`;
+        summary.textContent = `遺族の承諾・死因確定・適正な施術といった基盤要件が欠けています。研究班の条件と自主基準を満たさない処置であり、中島氏の整理では、正当業務行為等として違法性が阻却される前提を欠きます。もっとも、この場合に死体損壊罪が成立するかを判断した裁判例は、確認できた範囲では見当たりません。`;
+        list.innerHTML = missing.map(function (t) { return `<li>${t}</li>`; }).join(``);
+      }
+    }
+
+    const timelineData = [
+      {
+        id: `t1974`,
+        year: `1974–1988`,
+        category: `policy`,
+        categoryLabel: `導入・普及期`,
+        title: `日本へのエンバーミング技術導入と専用センター開設`,
+        desc: `1974年に川崎医科大学で系統解剖のためのエンバーミング技術が導入され、1981年に鈴木英雄氏が「アメリカの葬儀現況」の中でエンバーミングを紹介しました。1987年にカリフォルニアからアメリカ人エンバーマー3人が招聘され、1988年に「アイエムエスジャパン」が埼玉県川口市に日本初のエンバーミングセンターを開設し、はじめて日本人にエンバーミングを実施しました。同年、東京都港区にスティブンソン・インターナショナル・モーチュアリが設立され、日本で亡くなった外国人を中心に開始されました。`,
+        quote: `1988年 J・ミューレンアワーらの「アイエムエスジャパン」が、埼玉県川口市に日本初のエンバーミングセンターをオープン。はじめて日本人エンバーミングを実施。`,
+        source: `出典：公益社葬祭研究所編著『新しい葬送の技術エンバーミング』2005年、161頁`
+      },
+      {
+        id: `t1992`,
+        year: `1992 (平成4)`,
+        category: `policy`,
+        categoryLabel: `行政・研究班`,
+        title: `厚生省研究班「わが国におけるエンバーミングのあり方に関する研究」`,
+        desc: `平成3年度（1991年度）厚生省研究班（主任研究者：佐藤喜宣・杏林大学医学部教授）が報告書を取りまとめました。当時まだ自主基準すら存在しない中で、「権限ある機関による公的な見解が未だ示されていない」と明記しつつ、刑事訴訟法・刑法・医師法・死体解剖保存法等に照らし、4つの条件を満たす限り「違法性を構成するケースはないものと思われる」と結論づけました。これは研究班の見解で、国の公的見解ではありません。`,
+        quote: `①刑事訴訟法による手続きが完了し、②死亡診断書ないし死体検案書が交付されることにより死因が確定し、③遺族の承諾のもとに、④技術的にも死者への礼節の点からも適切なエンバーミングが行なわれる限りにおいては、違法性を構成するケースはないものと思われる。`,
+        source: `出典：佐藤喜宣（主任研究者）『わが国におけるエンバーミングのあり方に関する研究』1992年、4頁`
+      },
+      {
+        id: `t1993`,
+        year: `1993 (平成5)`,
+        category: `theory`,
+        categoryLabel: `学説・実務論考`,
+        title: `中島修三「エンバーミングと死体損壊罪」（『葬儀』掲載）`,
+        desc: `後に『遺体衛生保全概論』の法務の章を執筆する弁護士・中島修三氏の初期の論考です。「損壊」とは物理的に損傷・破壊することと定義されており、エンバーミングは「保全」であって損傷・破壊ではないという解釈を示しつつ、血管を取り出して薬液を注入する処置にはかなり手を入れる部分もあり、今の刑法の解釈では形式的には死体損壊に該当すると解されている、と述べています。さらに、日本ではまだエンバーミングは認められておらず資格もないため、正当な業務行為ではないという考えも成り立つと、課題を指摘しました。`,
+        quote: `しかし、消毒や洗浄は損傷・破壊とは言えないであろうが、血管を取り出して薬液を注入していく様子を見ると、かなり手を入れる部分もあることは事実である。いわゆる司法解剖等も法令によって認められた行為なので違法ではないが、今の刑法の解釈では、形式的には死体損壊に該当すると解されている。`,
+        source: `出典：中島修三「エンバーミングと死体損壊罪」『葬儀』3(5)、1993年、27頁`
+      },
+      {
+        id: `t1994a`,
+        year: `1994.11`,
+        category: `policy`,
+        categoryLabel: `業界自主基準`,
+        title: `IFSA「遺体衛生保全自主基準」の制定実施`,
+        desc: `エンバーミングを直接規制する法律がないことから、業界団体の日本遺体衛生保全協会（IFSA）が1994年11月28日に「遺体衛生保全自主基準」を制定・実施しました（2010年改正版の附則による）。実施条件（死因確認、二親等以内の親族からの反対がないこと等）、処置内容、技術者資格、営業規則、違反時の処分審査などを定めています。2010年4月1日に改正されました。`,
+        quote: `遺体衛生保全に関する立法化が行われる日までは、この自主基準を等しく共有するよう呼びかけます。`,
+        source: `出典：IFSA「改正・遺体衛生保全自主基準」前文（2010年改正、『遺体衛生保全概論』393–397頁所収）`
+      },
+      {
+        id: `t1994b`,
+        year: `1994 (平成6)`,
+        category: `case`,
+        categoryLabel: `検察の対応`,
+        title: `千葉県における告発と千葉地検による不受理`,
+        desc: `井上治代氏の解説（41頁）に、平成6年（1994年）に千葉県でエンバーミングに関する告発があり、死体損壊等罪にあたるかどうかが争点となったとの記載があります。同書は、千葉地検が告発を受理しなかったとしています。この件について、公的な記録や他の公刊資料では確認できていません。告発の内容や不受理の理由は不明で、本ページでは判断していません。`,
+        quote: `千葉地検では、遺族の宗教的感情を守ることを法益とし告発を受理せず、エンバーミングは死体損壊等罪にはあたらないという判断が下されました。`,
+        source: `出典：井上治代『葬儀・墓地のトラブル相談Q&A』第2版、2021年、41頁`
+      },
+      {
+        id: `t2005`,
+        year: `2005–2006`,
+        category: `case`,
+        categoryLabel: `民事判例`,
+        title: `「公益社事件」判決（大阪地裁・大阪高裁）`,
+        desc: `エンバーミングを「無許可」「違法」などと批判するチラシの配布に対し、公益社が慰謝料と配布禁止を求めた名誉毀損訴訟です。大阪地裁（平成17年4月15日）は請求を認め、大阪高裁（平成17年11月23日）も維持しました。最高裁が上告を棄却して確定したのは平成18年と、中島氏は記しています。チラシの「日本の法律では死後24時間は…基本的に傷つけてはならない」との文言について、真実性の証明を否定する理由の中で、死体損壊罪に触れました。死体損壊罪の成否は争点ではなく、断定的な判断でもありません。`,
+        quote: `……旧厚生省の指導のもとに医学者らが定立した自主基準に従って運用されている限り、エンバーミングは正当業務行為と解され、死体損壊罪に該当するとまではいえないこと（少なくとも、死体損壊罪に該当することを基礎づけるに足りる証拠の提出があるとはいいがたい。）にかんがみれば、この点についても真実性の証明があるとはいえない。\n\n中島氏の評釈：本判決によれば、逆に自主基準とは無縁な杜撰でいい加減なエンバーミングは正当業務行為とは見做されず、死体損壊罪を構成する違法かつ反倫理的な行為と非難される余地も存在するのである。`,
+        source: `出典：大阪地判平成17年4月15日（中島修三「遺体衛生保全と判例」『遺体衛生保全概論』345頁の引用）／評釈は同348頁`
+      },
+      {
+        id: `t2012`,
+        year: `2012 (平成24)`,
+        category: `theory`,
+        categoryLabel: `体系的整理`,
+        title: `『遺体衛生保全概論』における刑法の体系的整理`,
+        desc: `エンバーマーの教科書である同書の「遺体衛生保全と刑法」で、中島修三氏は、①遺体損壊行為の構成要件該当性は否定できない（332頁）、②法令による行為とはいえないが、資格ある技術者が適正な施設で自主基準等の行為準則に則って行う限り、正当業務行為と見倣されるべきだと考える（333頁、私見）、③保護法益が宗教的感情であることから、軽微な物理的損傷が直ちに違法性を帯びるとするのは問題で、少なくとも可罰的違法性の吟味が必要（335頁）、④自主基準に従う限り、死体損壊罪として問疑される余地は、まず存在しないと考えられる（336頁）、と論じています。`,
+        quote: `このような自主基準に従って遺体衛生保全が実施されるかぎり、遺体衛生保全に伴いなされる軽微な遺体損傷行為が、死体損壊罪として問疑される余地は、まず存在しないと考えられる。`,
+        source: `出典：中島修三「遺体衛生保全と刑法」『遺体衛生保全概論』2012年、329–337頁（引用は336頁）`
+      },
+      {
+        id: `t2015`,
+        year: `2015 (平成27)`,
+        category: `theory`,
+        categoryLabel: `法学解説`,
+        title: `石川美明「葬儀と法律」（『月報司法書士』No.520）`,
+        desc: `大東文化大学大学院法務研究科の石川美明教授（当時）による葬送法制の解説論文です。「納棺（入棺）」の法律の項でエンバーミングを取り上げ、遺体の一部を切開するため、場合によっては死体損壊罪に該当する可能性があるとし、IFSAが適切な実施を目的として自主基準を設けていると解説しています。`,
+        quote: `ただ、エンバーミングは遺体の一部を切開するため、場合によっては、死体損壊罪（刑法190条）に該当する可能性がある。このため、一般社団法人・日本遺体衛生保全協会（IFSA）では、エンバーミングの適切な実施を目的とし、自主基準を設けている。`,
+        source: `出典：石川美明「葬儀と法律」『月報司法書士』520号、2015年、51頁`
+      },
+      {
+        id: `t2017`,
+        year: `2017`,
+        category: `theory`,
+        categoryLabel: `業界・実務書`,
+        title: `『四訂 葬儀概論』（葬祭ディレクター技能審査協会）`,
+        desc: `葬祭ディレクターの教科書『四訂 葬儀概論』は、IFSAが義務づける「二親等以内の家族の自署による依頼」は死体損壊罪を、「処置後50日以内の火葬（埋葬）」は死体遺棄罪を回避するためと説明しています。これは手続の目的の説明であり、エンバーミングが死体損壊罪に該当するか否かの評価ではありません。`,
+        quote: `＊IFSAでは二親等以内の家族の自署による依頼、処置後50日以内の火葬（埋葬）を義務づけています。前者は死体損壊罪、後者は死体遺棄罪を回避するためです。`,
+        source: `出典：碑文谷創『四訂 葬儀概論』2017年、120頁`
+      },
+      {
+        id: `t2021`,
+        year: `2021`,
+        category: `theory`,
+        categoryLabel: `トラブルQ&A`,
+        title: `『葬儀・墓地のトラブル相談Q&A』第2版（井上治代氏）`,
+        desc: `Q11「エンバーミングとその合法性」で、死体にメスを入れる行為は死体損壊等罪の構成要件に該当するとしたうえで、違法性の阻却が認められているのは死体解剖であると説明しています。死体解剖保存法には「解剖」の定義規定がなく、エンバーミングが解剖に当たるかは明らかではない、と指摘しています。厚生省研究班の4条件や、1994年の千葉県での告発にも触れています。`,
+        quote: `死体にメスを入れる行為は「死体損壊等罪」（刑法190条）の構成要件に該当するということです。（40頁）\n\n実は死体解剖保存法には「解剖」概念の定義規定がなく、死体にメスを入れるエンバーミングのような行為が解剖にあたるかどうかは明らかではありません。（41頁）`,
+        source: `出典：井上治代『葬儀・墓地のトラブル相談Q&A』第2版、民事法研究会、2021年、39–42頁`
+      }
+    ];
+
+    let currentTimelineFilter = `all`;
+    let activeTimelineId = `t1992`;
+
+    function renderTimelineList() {
+      const listEl = document.getElementById(`timeline-list`);
+      if (!listEl) return;
+
+      const items = timelineData.filter(function (item) {
+        return currentTimelineFilter === `all` || item.category === currentTimelineFilter;
+      });
+
+      const foundActive = items.some(function (item) { return item.id === activeTimelineId; });
+      if (!foundActive && items.length > 0) {
+        activeTimelineId = items[0].id;
+      }
+
+      listEl.innerHTML = items.map(function (item) {
+        const isActive = item.id === activeTimelineId;
+        return `<button type="button" class="timeline-item ${isActive ? `is-active` : ``}" role="option" aria-selected="${isActive ? `true` : `false`}" onclick="selectTimelineItem('${item.id}')">` +
+          `<span class="timeline-year">${item.year}</span>` +
+          `<span class="timeline-title">${item.title}</span>` +
+          `</button>`;
+      }).join(``);
+
+      updateTimelineDetail();
+    }
+
+    function updateTimelineDetail() {
+      const item = timelineData.find(function (d) { return d.id === activeTimelineId; });
+      if (!item) return;
+
+      const tagEl = document.getElementById(`tl-detail-tag`);
+      const yearEl = document.getElementById(`tl-detail-year`);
+      const titleEl = document.getElementById(`tl-detail-title`);
+      const descEl = document.getElementById(`tl-detail-desc`);
+      const quoteEl = document.getElementById(`tl-detail-quote`);
+      const sourceEl = document.getElementById(`tl-detail-source`);
+
+      if (tagEl) tagEl.textContent = item.categoryLabel;
+      if (yearEl) yearEl.textContent = item.year;
+      if (titleEl) titleEl.textContent = item.title;
+      if (descEl) descEl.textContent = item.desc;
+      if (quoteEl) quoteEl.textContent = item.quote;
+      if (sourceEl) sourceEl.textContent = item.source;
+    }
+
+    function selectTimelineItem(id) {
+      activeTimelineId = id;
+      renderTimelineList();
+    }
+
+    function filterTimeline(cat) {
+      currentTimelineFilter = cat;
+      const btnMap = {
+        all: `tl-filter-all`,
+        policy: `tl-filter-policy`,
+        case: `tl-filter-case`,
+        theory: `tl-filter-theory`
+      };
+      Object.keys(btnMap).forEach(function (k) {
+        const btn = document.getElementById(btnMap[k]);
+        if (btn) btn.classList.toggle(`is-selected`, k === cat);
+      });
+      renderTimelineList();
+    }
+
+    const literatureRows = [
+      {
+        year: `1992年`,
+        source: `厚生省研究班報告書（佐藤喜宣 主任研究者）`,
+        elements: `刑法190条の解釈には立ち入らず、「権限ある機関による公的な見解が未だ示されていない」と明記（4頁）`,
+        stance: `刑事訴訟法の手続完了・死因確定・遺族の承諾・適切な施術の4条件のもとで、「違法性を構成するケースはないものと思われる」（4頁）`,
+        pill: `条件付きで違法性なしと推測`,
+        pillClass: `stance-pill stance-pill--moss`,
+        tags: [`lawful`]
+      },
+      {
+        year: `1993年`,
+        source: `中島修三「エンバーミングと死体損壊罪」（『葬儀』）`,
+        elements: `「損壊」には当たらないとの解釈を示しつつ、今の刑法の解釈では形式的には死体損壊に該当すると解されている（27頁）`,
+        stance: `日本ではまだ認められておらず資格もないため、正当な業務行為ではないという考えも成り立つと指摘`,
+        pill: `構成要件該当・課題指摘`,
+        pillClass: `stance-pill`,
+        tags: [`elements`]
+      },
+      {
+        year: `2005年`,
+        source: `大阪地裁・高裁判決（公益社事件）`,
+        elements: `名誉毀損の民事訴訟であり、死体損壊罪の成否は争点ではない`,
+        stance: `真実性の証明を否定する理由の一部として、自主基準に従って運用されている限り正当業務行為と解され、死体損壊罪に該当するとまではいえない旨を述べた（中島氏の引用、『遺体衛生保全概論』345頁）`,
+        pill: `民事判決中の言及`,
+        pillClass: `stance-pill`,
+        tags: [`civil`]
+      },
+      {
+        year: `2005年`,
+        source: `公益社葬祭研究所『新しい葬送の技術 エンバーミング』`,
+        elements: `「法曹界の見方」として「形式的には死体損壊に該当する」と紹介（155–156頁）`,
+        stance: `ただちに犯罪が成立するわけではないとし、厚生省研究班の4条件を、違法性阻却のための条件として引用`,
+        pill: `条件付きで違法性阻却と紹介`,
+        pillClass: `stance-pill stance-pill--moss`,
+        tags: [`elements`, `lawful`]
+      },
+      {
+        year: `2012年`,
+        source: `中島修三『遺体衛生保全概論』`,
+        elements: `遺体損壊行為の構成要件該当性は否定できない（332頁）`,
+        stance: `自主基準等の行為準則に則って行われるかぎり、正当業務行為と見倣されるべきだと考える（333頁、私見）。自主基準に従う限り死体損壊罪として問疑される余地は「まず存在しないと考えられる」（336頁）。逆に自主基準とは無縁な杜撰な処置は、違法と非難される余地がある（348頁）`,
+        pill: `条件付きで適法／基準逸脱時の違法の余地`,
+        pillClass: `stance-pill stance-pill--cinnabar`,
+        tags: [`elements`, `lawful`, `risk`]
+      },
+      {
+        year: `2015年`,
+        source: `石川美明「葬儀と法律」（『月報司法書士』）`,
+        elements: `遺体の一部を切開するため、場合によっては死体損壊罪に該当する可能性がある（51頁）`,
+        stance: `このため、IFSAは適切な実施を目的として自主基準を設けている、と説明`,
+        pill: `該当の可能性に言及`,
+        pillClass: `stance-pill stance-pill--cinnabar`,
+        tags: [`elements`, `risk`]
+      },
+      {
+        year: `2017年`,
+        source: `碑文谷創『四訂 葬儀概論』`,
+        elements: `死体損壊罪の成否そのものは評価していない`,
+        stance: `二親等以内の家族の自署による依頼は死体損壊罪を、50日以内の火葬（埋葬）は死体遺棄罪を回避するため、と説明（120頁）`,
+        pill: `成否は評価せず（運用の説明）`,
+        pillClass: `stance-pill`,
+        tags: [`note`]
+      },
+      {
+        year: `2021年`,
+        source: `井上治代『葬儀・墓地のトラブル相談Q&A』第2版`,
+        elements: `死体にメスを入れる行為は死体損壊等罪の構成要件に該当する（40頁）`,
+        stance: `違法性の阻却が認められているのは死体解剖。解剖の定義規定がなく、エンバーミングが解剖に当たるかは明らかではない（41頁）。研究班の4条件や、千葉県での告発（平成6年とされる）にも触れる`,
+        pill: `構成要件該当・課題指摘`,
+        pillClass: `stance-pill`,
+        tags: [`elements`]
+      }
+    ];
+
+    function filterLiterature(tag) {
+      const btnMap = {
+        all: `lit-filter-all`,
+        elements: `lit-filter-elements`,
+        lawful: `lit-filter-lawful`,
+        risk: `lit-filter-risk`
+      };
+      Object.keys(btnMap).forEach(function (k) {
+        const btn = document.getElementById(btnMap[k]);
+        if (btn) btn.classList.toggle(`is-selected`, k === tag);
+      });
+
+      const tbody = document.getElementById(`literature-tbody`);
+      if (!tbody) return;
+
+      const filtered = literatureRows.filter(function (r) {
+        return tag === `all` || r.tags.indexOf(tag) !== -1;
+      });
+
+      tbody.innerHTML = filtered.map(function (row) {
+        return `<tr>` +
+          `<td style="font-family: var(--font-label); white-space: nowrap;">${row.year}</td>` +
+          `<td><strong>${row.source}</strong><div style="margin-top: var(--space-xs);"><span class="${row.pillClass}">${row.pill}</span></div></td>` +
+          `<td>${row.elements}</td>` +
+          `<td>${row.stance}</td>` +
+          `</tr>`;
+      }).join(``);
+    }
+
+    function initRevealObserver() {
+      const blocks = document.querySelectorAll(`.reveal-block`);
+      if (!(`IntersectionObserver` in window)) {
+        blocks.forEach(function (el) { el.classList.add(`is-visible`); });
+        return;
+      }
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      blocks.forEach(function (el) {
+        observer.observe(el);
+      });
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function () {
+      selectLegalStage(1);
+      evaluateBoundary();
+      renderTimelineList();
+      filterLiterature(`all`);
+      initRevealObserver();
+    });
+  </script>
+</body>
+</html>

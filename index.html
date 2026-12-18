@@ -653,6 +653,149 @@
       }
     }
 
+
+    /* ---- Paged layout ---- */
+    :root { --pager-h: 52px; }
+    .page-grid { overflow: visible; display: block; padding-bottom: calc(var(--space-3xl) + 72px); }
+    .pg { display: none; }
+    .pg.is-active {
+      display: grid;
+      gap: var(--space-xl);
+      animation: pgfade var(--dur-long) var(--ease-out);
+    }
+    .pg:focus { outline: none; }
+    @keyframes pgfade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    .reveal-block, .reveal-block.is-visible { opacity: 1; transform: none; transition: none; }
+
+    .pager-top {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      height: var(--pager-h);
+      background: var(--background);
+      border-bottom: var(--rule-linen);
+      display: flex;
+      align-items: center;
+    }
+    .pager-chips {
+      display: flex;
+      gap: var(--space-xs);
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 0 var(--space-md);
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .pager-chips::-webkit-scrollbar { display: none; }
+    .pager-chip {
+      flex: 0 0 auto;
+      min-height: 36px;
+      padding: 0 var(--space-sm);
+      font-size: 0.8125rem;
+      white-space: nowrap;
+    }
+    .pager-chip[aria-current="page"] {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .pager-bottom {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-md) calc(var(--space-xs) + env(safe-area-inset-bottom, 0px));
+      background: var(--background);
+      border-top: var(--rule-linen);
+    }
+    .pager-bottom .kiln-btn { min-width: 84px; }
+    .pager-bottom .kiln-btn[disabled] { opacity: 0.35; cursor: default; }
+    .pg-indicator {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.3;
+      min-width: 0;
+      text-align: center;
+    }
+    #pg-count { font-family: var(--font-label); font-size: 0.8125rem; color: var(--secondary); }
+    #pg-name { font-size: 0.75rem; color: var(--on-surface-variant); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 46vw; }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .toc-btn {
+      appearance: none;
+      width: 100%;
+      min-height: 56px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      color: inherit;
+      cursor: pointer;
+      display: flex;
+      gap: var(--space-sm);
+      align-items: baseline;
+      font-size: 0.9375rem;
+    }
+    .toc-btn:hover { background: var(--surface-container); }
+    .toc-num { font-family: var(--font-label); color: var(--secondary); flex: 0 0 auto; }
+
+    #timeline-detail, #timeline-list { scroll-margin-top: calc(var(--pager-h) + 8px); }
+    .back-to-list { display: none; align-self: flex-start; }
+
+    @media (max-width: 820px) {
+      #boundary-status {
+        order: -1;
+        position: sticky;
+        top: calc(var(--pager-h) + 4px);
+        z-index: 5;
+        max-height: 24vh;
+        overflow-y: auto;
+        padding: var(--space-sm) var(--space-md);
+      }
+      input[type="checkbox"] { scroll-margin-top: 32vh; scroll-margin-bottom: 90px; }
+      .back-to-list { display: inline-block; }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding-top: var(--space-md); }
+      .pg-indicator { flex: 1 1 auto; }
+      .pager-bottom .kiln-btn { min-width: 72px; padding: var(--space-sm); }
+
+      /* Comparison table -> cards */
+      .table-wrap { overflow-x: visible; }
+      table.kiln-table, .kiln-table tbody, .kiln-table tr, .kiln-table td { display: block; width: 100%; }
+      .kiln-table thead { display: none; }
+      .kiln-table tbody tr {
+        border: var(--rule-linen);
+        border-radius: var(--rounded);
+        margin-bottom: var(--space-sm);
+        background: var(--surface-container-low);
+      }
+      .kiln-table tbody td { border-bottom: none; padding: var(--space-xs) var(--space-md); }
+      .kiln-table tbody td:first-child { padding-top: var(--space-sm); }
+      .kiln-table tbody td:last-child { padding-bottom: var(--space-sm); }
+      .kiln-table tbody td::before {
+        content: attr(data-label);
+        display: block;
+        font-family: var(--font-label);
+        font-size: 0.6875rem;
+        color: var(--secondary);
+      }
+      .kiln-table tbody tr:hover { background: var(--surface-container-low); }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -667,8 +810,13 @@
   </style>
 </head>
 <body>
-  <main class="page-grid">
+  <nav class="pager-top" aria-label="ページ一覧">
+    <div class="pager-chips" id="pager-chips"></div>
+  </nav>
+  <main class="page-grid" id="pages">
 
+
+  <div class="pg" id="pg-1" data-title="表紙" role="region" aria-label="表紙" tabindex="-1">
     <!-- Title Block -->
     <header class="title-block">
       <div>
@@ -708,6 +856,21 @@
       </div>
     </section>
 
+
+    <!-- Table of contents (cover) -->
+    <section class="section-band" aria-label="ページ構成">
+      <div class="section-head">
+        <span class="label-ascii">CONTENTS</span>
+        <h2 class="section-title">ページ構成</h2>
+        <p class="lede" style="margin-top: var(--space-xs);">
+          各ページはボタンで切り替えられます。画面下の「前へ／次へ」、上部のページ名、キーボードの←→でも移動できます。引用の確認範囲と更新履歴は、最後のNOTEにまとめています。
+        </p>
+      </div>
+      <ul class="toc-list" id="toc-list"></ul>
+    </section>
+  </div>
+
+  <div class="pg" id="pg-2" data-title="01 二段階の法的構造" role="region" aria-label="01 二段階の法的構造" tabindex="-1">
     <!-- Section 1: Two-Stage Legal Framework -->
     <section class="section-band reveal-block" id="sec-framework">
       <div class="section-head">
@@ -791,6 +954,9 @@
       </div>
     </section>
 
+  </div>
+
+  <div class="pg" id="pg-3" data-title="02 違法性阻却の前提と整理" role="region" aria-label="02 違法性阻却の前提と整理" tabindex="-1">
     <!-- Section 2: Interactive Boundary Simulator -->
     <section class="section-band reveal-block" id="sec-simulator">
       <div class="section-head">
@@ -867,6 +1033,9 @@
       </div>
     </section>
 
+  </div>
+
+  <div class="pg" id="pg-4" data-title="03 年表と公益社事件" role="region" aria-label="03 年表と公益社事件" tabindex="-1">
     <!-- Section 3: Chronological Timeline & Key Precedent -->
     <section class="section-band reveal-block" id="sec-timeline">
       <div class="section-head">
@@ -898,6 +1067,7 @@
           <p id="tl-detail-desc" style="font-size: 0.9375rem; line-height: 1.75;"></p>
           <blockquote class="quote-block" id="tl-detail-quote"></blockquote>
           <p id="tl-detail-source" class="label-ja" style="color: var(--on-surface-variant);"></p>
+          <button type="button" class="kiln-btn back-to-list" onclick="backToTimelineList()">↑ 年表の一覧へ戻る</button>
         </article>
       </div>
 
@@ -928,6 +1098,9 @@
       </div>
     </section>
 
+  </div>
+
+  <div class="pg" id="pg-5" data-title="04 文献・識者・司法判断の比較" role="region" aria-label="04 文献・識者・司法判断の比較" tabindex="-1">
     <!-- Section 4: Literature & Expert Views Comparison -->
     <section class="section-band reveal-block" id="sec-literature">
       <div class="section-head">
@@ -962,6 +1135,9 @@
       </div>
     </section>
 
+  </div>
+
+  <div class="pg" id="pg-6" data-title="05 関連法規と誤解" role="region" aria-label="05 関連法規と誤解" tabindex="-1">
     <!-- Section 5: Common Misconceptions & Related Laws -->
     <section class="section-band reveal-block" id="sec-misconceptions">
       <div class="section-head">
@@ -1011,28 +1187,9 @@
       </details>
     </section>
 
-    <!-- Notes -->
-    <section class="section-band reveal-block" id="sec-notes">
-      <div class="section-head">
-        <span class="label-ascii">NOTES</span>
-        <h2 class="section-title">このページの読み方と確認の範囲</h2>
-      </div>
-      <ul class="risk-list" style="color: var(--on-surface-variant);">
-        <li>本ページは、公開された文献・判決引用の整理であり、法的助言ではありません。チェックリストと判定表示は、文献上の整理を使った説明用の道具で、個別の事案についての法的判断を示すものではありません。</li>
-        <li>引用符（「」）内の文言は、『遺体衛生保全概論』329–348頁、『葬儀』3巻5号27頁、『月報司法書士』520号51頁、『葬儀・墓地のトラブル相談Q&amp;A』第2版40–41頁、『四訂 葬儀概論』120頁、厚生省研究班報告書4頁、IFSA「改正・遺体衛生保全自主基準」前文の原文に照らして記載しています。</li>
-        <li>公益社事件の判決文は、判決原本ではなく、中島修三氏による引用・紹介（『遺体衛生保全概論』）に基づきます。最高裁の上告棄却による確定も、同氏の記述によります。</li>
-        <li>「正当業務行為として違法性が阻却される」という整理は、中島氏の私見（同書333頁）と、研究班報告の「思われる」という推測の表現に基づくもので、裁判所が刑事事件として判断した結論ではありません。</li>
-        <li>1994年の千葉県での告発は、井上治代氏の著書の記載に基づくもので、公的な記録や他の公刊資料では確認できていません。告発の内容や不受理の理由は不明で、判断していません。</li>
-        <li>事前説明（旧基準6条(1)）や警察への届出（旧基準4条）は、公益社事件判決が引用する旧基準の条文です。2010年改正版との対応は、本ページでは照合していません。</li>
-        <li>NotebookLMで生成した草稿を、原資料と照合して修正しました（最終修正：2026年12月18日）。</li>
-      </ul>
-      <h3 style="font-size: 1.0625rem; font-weight: 600; margin-top: var(--space-md);">更新履歴</h3>
-      <ul class="risk-list" style="color: var(--on-surface-variant);">
-        <li>2026年12月18日　公開</li>
-        <li>2026年12月18日　年表および注記の千葉地検に関する記述を、「公的な記録や他の公刊資料では確認できていない」旨に変更しました。</li>
-      </ul>
-    </section>
+  </div>
 
+  <div class="pg" id="pg-7" data-title="06 参考文献・出典" role="region" aria-label="06 参考文献・出典" tabindex="-1">
     <!-- Bibliography / Sources -->
     <section class="section-band reveal-block" id="sec-sources">
       <div class="section-head">
@@ -1052,7 +1209,40 @@
       </ol>
     </section>
 
+  </div>
+
+  <div class="pg" id="pg-8" data-title="NOTE 読み方・確認の範囲・更新履歴" role="region" aria-label="NOTE 読み方・確認の範囲・更新履歴" tabindex="-1">
+    <!-- Notes -->
+    <section class="section-band reveal-block" id="sec-notes">
+      <div class="section-head">
+        <span class="label-ascii">NOTES</span>
+        <h2 class="section-title">このページの読み方と確認の範囲</h2>
+      </div>
+      <ul class="risk-list" style="color: var(--on-surface-variant);">
+        <li>本ページは、公開された文献・判決引用の整理であり、法的助言ではありません。チェックリストと判定表示は、文献上の整理を使った説明用の道具で、個別の事案についての法的判断を示すものではありません。</li>
+        <li>引用符（「」）内の文言は、『遺体衛生保全概論』329–348頁、『葬儀』3巻5号27頁、『月報司法書士』520号51頁、『葬儀・墓地のトラブル相談Q&amp;A』第2版40–41頁、『四訂 葬儀概論』120頁、厚生省研究班報告書4頁、IFSA「改正・遺体衛生保全自主基準」前文の原文に照らして記載しています。</li>
+        <li>公益社事件の判決文は、判決原本ではなく、中島修三氏による引用・紹介（『遺体衛生保全概論』）に基づきます。最高裁の上告棄却による確定も、同氏の記述によります。</li>
+        <li>「正当業務行為として違法性が阻却される」という整理は、中島氏の私見（同書333頁）と、研究班報告の「思われる」という推測の表現に基づくもので、裁判所が刑事事件として判断した結論ではありません。</li>
+        <li>1994年の千葉県での告発は、井上治代氏の著書の記載に基づくもので、公的な記録や他の公刊資料では確認できていません。告発の内容や不受理の理由は不明で、判断していません。</li>
+        <li>事前説明（旧基準6条(1)）や警察への届出（旧基準4条）は、公益社事件判決が引用する旧基準の条文です。2010年改正版との対応は、本ページでは照合していません。</li>
+        <li>NotebookLMで生成した草稿を、原資料と照合して修正しました（最終修正：2026年12月18日）。</li>
+      </ul>
+      <h3 style="font-size: 1.0625rem; font-weight: 600; margin-top: var(--space-md);">更新履歴</h3>
+      <ul class="risk-list" style="color: var(--on-surface-variant);">
+        <li>2026年12月18日　公開</li>
+        <li>2026年12月18日　年表および注記の千葉地検に関する記述を、「公的な記録や他の公刊資料では確認できていない」旨に変更しました。</li>
+        <li>2026年12月19日　表示を、ページ単位で切り替える形に変更し、スマートフォンでの表示を調整しました。内容の変更はありません。変更前の表示は index_old.html に残しています。</li>
+      </ul>
+    </section>
+
+  </div>
   </main>
+
+  <nav class="pager-bottom" aria-label="ページ送り">
+    <button type="button" class="kiln-btn" id="pg-prev">‹ 前へ</button>
+    <div class="pg-indicator" aria-live="polite"><span id="pg-count">1 / 8</span><span id="pg-name">表紙</span></div>
+    <button type="button" class="kiln-btn" id="pg-next">次へ ›</button>
+  </nav>
 
   <script>
     const legalStages = {
@@ -1365,6 +1555,15 @@
     function selectTimelineItem(id) {
       activeTimelineId = id;
       renderTimelineList();
+      if (window.innerWidth <= 820) {
+        const d = document.getElementById(`timeline-detail`);
+        if (d) d.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function backToTimelineList() {
+      const l = document.getElementById(`timeline-list`);
+      if (l) l.scrollIntoView({ behavior: `smooth`, block: `start` });
     }
 
     function filterTimeline(cat) {
@@ -1478,12 +1677,78 @@
 
       tbody.innerHTML = filtered.map(function (row) {
         return `<tr>` +
-          `<td style="font-family: var(--font-label); white-space: nowrap;">${row.year}</td>` +
-          `<td><strong>${row.source}</strong><div style="margin-top: var(--space-xs);"><span class="${row.pillClass}">${row.pill}</span></div></td>` +
-          `<td>${row.elements}</td>` +
-          `<td>${row.stance}</td>` +
+          `<td data-label="発表年" style="font-family: var(--font-label);">${row.year}</td>` +
+          `<td data-label="文献・判決・主体"><strong>${row.source}</strong><div style="margin-top: var(--space-xs);"><span class="${row.pillClass}">${row.pill}</span></div></td>` +
+          `<td data-label="構成要件（刑法190条）への見方">${row.elements}</td>` +
+          `<td data-label="適法性・条件の整理">${row.stance}</td>` +
           `</tr>`;
       }).join(``);
+    }
+
+
+    const PAGES = [
+      { short: `表紙`, num: ``, title: `表紙` },
+      { short: `01 構造`, num: `01`, title: `二段階の法的構造` },
+      { short: `02 要件`, num: `02`, title: `違法性阻却の前提と、欠けた場合の整理` },
+      { short: `03 年表`, num: `03`, title: `年表と公益社事件` },
+      { short: `04 比較`, num: `04`, title: `文献・識者・司法判断の比較` },
+      { short: `05 法規`, num: `05`, title: `関連法規と誤解` },
+      { short: `06 文献`, num: `06`, title: `参考文献・出典` },
+      { short: `NOTE`, num: `NOTE`, title: `読み方・確認の範囲・更新履歴` }
+    ];
+    let currentPage = 0;
+
+    function pageFromHash() {
+      const m = /^#p([1-8])$/.exec(window.location.hash);
+      return m ? parseInt(m[1], 10) - 1 : 0;
+    }
+
+    function goPage(i) {
+      if (i < 0 || i >= PAGES.length) return;
+      const h = `#p${i + 1}`;
+      if (window.location.hash === h) { renderPage(i, true); return; }
+      window.location.hash = h;
+    }
+
+    function renderPage(i, scroll) {
+      currentPage = i;
+      document.querySelectorAll(`.pg`).forEach(function (el, idx) {
+        el.classList.toggle(`is-active`, idx === i);
+      });
+      document.querySelectorAll(`.pager-chip`).forEach(function (el, idx) {
+        if (idx === i) { el.setAttribute(`aria-current`, `page`); el.scrollIntoView({ inline: `center`, block: `nearest` }); }
+        else el.removeAttribute(`aria-current`);
+      });
+      document.getElementById(`pg-count`).textContent = `${i + 1} / ${PAGES.length}`;
+      document.getElementById(`pg-name`).textContent = PAGES[i].title;
+      document.getElementById(`pg-prev`).disabled = (i === 0);
+      document.getElementById(`pg-next`).disabled = (i === PAGES.length - 1);
+      document.title = (i === 0 ? `` : PAGES[i].title + ` — `) + `エンバーミングは「死体損壊罪」に当たるのか`;
+      if (scroll !== false) window.scrollTo(0, 0);
+    }
+
+    function initPager() {
+      const chips = document.getElementById(`pager-chips`);
+      chips.innerHTML = PAGES.map(function (p, idx) {
+        return `<button type="button" class="kiln-btn pager-chip" aria-label="${p.title}" onclick="goPage(${idx})">${p.short}</button>`;
+      }).join(``);
+      const toc = document.getElementById(`toc-list`);
+      if (toc) {
+        toc.innerHTML = PAGES.slice(1).map(function (p, k) {
+          return `<li><button type="button" class="toc-btn" onclick="goPage(${k + 1})"><span class="toc-num">${p.num}</span><span>${p.title}</span></button></li>`;
+        }).join(``);
+      }
+      document.getElementById(`pg-prev`).addEventListener(`click`, function () { goPage(currentPage - 1); });
+      document.getElementById(`pg-next`).addEventListener(`click`, function () { goPage(currentPage + 1); });
+      window.addEventListener(`hashchange`, function () { renderPage(pageFromHash(), true); });
+      document.addEventListener(`keydown`, function (e) {
+        if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        const t = e.target;
+        if (t && (t.tagName === `INPUT` || t.tagName === `TEXTAREA` || t.tagName === `SELECT`)) return;
+        if (e.key === `ArrowLeft`) { goPage(currentPage - 1); }
+        else if (e.key === `ArrowRight`) { goPage(currentPage + 1); }
+      });
+      renderPage(pageFromHash(), false);
     }
 
     function initRevealObserver() {
@@ -1511,7 +1776,7 @@
       evaluateBoundary();
       renderTimelineList();
       filterLiterature(`all`);
-      initRevealObserver();
+      initPager();
     });
   </script>
 </body>
